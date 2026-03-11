@@ -1,0 +1,834 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{array}
+\usepackage{float}
+
+%% NOTE: arrows.meta redefines \\, so \IEEEauthorblockA uses \newline below.
+
+%% ---- TikZ styles (all compact, font=\footnotesize) ------------------
+\tikzset{
+  %% process box, colour passed as #1
+  P/.style={rectangle, rounded corners=3pt, draw=black!80,
+            fill=#1, minimum width=1.6cm, minimum height=0.58cm,
+            align=center, font=\footnotesize, inner sep=3pt},
+  P/.default=white,
+  %% wide process box
+  PW/.style={rectangle, rounded corners=3pt, draw=black!80,
+             fill=#1, minimum width=2.4cm, minimum height=0.58cm,
+             align=center, font=\footnotesize, inner sep=3pt},
+  PW/.default=white,
+  %% decision diamond
+  D/.style={diamond, draw=black!80, fill=orange!18,
+            minimum width=1.9cm, minimum height=0.75cm,
+            align=center, font=\footnotesize, aspect=2.2, inner sep=2pt},
+  %% rounded terminator
+  T/.style={rectangle, rounded corners=10pt, draw=black!80,
+            fill=gray!22, minimum width=1.3cm, minimum height=0.52cm,
+            align=center, font=\footnotesize, inner sep=3pt},
+  %% architecture layer label
+  L/.style={rectangle, rounded corners=3pt, draw=black!50,
+            fill=#1, minimum width=1.4cm, minimum height=0.58cm,
+            align=center, font=\footnotesize\bfseries, inner sep=3pt},
+  L/.default=gray!15,
+  %% architecture component box
+  C/.style={rectangle, rounded corners=2pt, draw=black!60,
+            fill=#1, minimum width=1.55cm, minimum height=0.55cm,
+            align=center, font=\footnotesize, inner sep=2pt},
+  C/.default=white,
+  %% pipeline step box
+  PI/.style={rectangle, rounded corners=3pt, draw=black!80,
+             fill=#1, minimum width=1.45cm, minimum height=0.68cm,
+             align=center, font=\footnotesize, inner sep=2pt},
+  PI/.default=white,
+  %% arrows
+  arr/.style={-{Stealth[length=4pt,width=3.5pt]}, thick},
+  garr/.style={-{Stealth[length=4pt,width=3.5pt]}, thick,
+               draw=green!55!black},
+}
+%% ---------------------------------------------------------------------
+
+\begin{document}
+
+\title{AI-Based Intelligent Skill--Job Matching and Automated
+Placement Management System Using LLM-Driven Resume Parsing}
+
+%% IMPORTANT: use \newline not \\ inside \IEEEauthorblockA because
+%% arrows.meta overrides \\ at the outer level.
+\author{
+\IEEEauthorblockN{Veeraparedy Sneha}
+\IEEEauthorblockA{\textit{Computer Science and Engineering}\newline
+\textit{Your College Name}\newline
+Chennai, India\newline
+113322104157@college.edu.in}
+\and
+\IEEEauthorblockN{Ms. Farjana U., M.Tech.}
+\IEEEauthorblockA{\textit{Assistant Professor}\newline
+\textit{Your College Name}\newline
+Chennai, India\newline
+farjana@college.edu.in}
+}
+
+\maketitle
+
+%% ---------------------------------------------------------------
+\begin{abstract}
+The AI-Based College Placement Management System with Intelligent
+Resume--Job Matching automates and simplifies the campus recruitment
+process through intelligent resume--job matching. The system uses
+LLM-based resume parsing to extract skills and compare them with job
+descriptions to determine eligibility. If a student matches the required
+skills, the system can automatically apply on their behalf, preventing
+missed opportunities. Admins can manage job posts, events, and generate
+shortlists effortlessly with analytics and Excel export support. A review
+section allows alumni to share experiences for future batches. This
+solution reduces manual effort, increases placement efficiency, and
+ensures a transparent and organised placement workflow. The platform is
+built using React.js for the frontend, Node.js with Express for the
+backend, and PostgreSQL with Prisma ORM for data management, making it
+efficient, scalable, and easy to deploy across institutions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Campus Recruitment, LLM, Resume Parsing, Skill Matching,
+Automated Shortlisting, Placement System, React.js, Node.js,
+PostgreSQL, Prisma ORM, NLP, Job Recommendation, API Development
+\end{IEEEkeywords}
+
+%% ---------------------------------------------------------------
+\section{Introduction}
+
+The placement system introduces a unique set of features designed to
+enable students to elevate their profiles for the highly competitive job
+lifecycle in a way that redefines industrial expectations from academic
+institutions. The campus recruitment process in most institutions is still
+based on outmoded, manual processes that create inefficiencies like
+tedious paperwork, job matching difficulties, and a lack of accessibility.
+Most online placement systems available are either very basic, with
+limited functionality, or highly institution-specific and therefore not
+adoptable for wider use. Third-party websites tend to raise trust and
+data security issues, and institutions are reluctant to adopt these for
+placing students.
+
+In order to overcome these issues, the proposed system presents a complete
+and scalable AI-based placement management platform that can be utilised
+by any university or college. Contrary to existing systems that are either
+too restrictive or not reliable, the proposed platform offers a central
+interface that automates essential placement processes, including
+LLM-driven resume parsing, intelligent skill--job matching, automated job
+application, and placement analytics, ensuring data security and
+transparency.
+
+The platform is constructed on React.js for frontend support, Node.js
+with Express for backend operations, and PostgreSQL with Prisma ORM for
+data management, making it efficient, scalable, and simple to deploy
+across several institutions. By consolidating all placement-related
+activities under one roof and reducing the paperwork associated with
+manual processes, the system streamlines the entire placement workflow,
+benefiting both students and administrators and enhancing an institution's
+placement performance and industry interface.
+
+Educational institutions can transform the way they place students and
+usher in a more customised and favourable career development process with
+the help of this evolution in technology and placement management.
+Through React.js applications, a powerful Node.js backend, and
+PostgreSQL database management, institutions can offer students tailored
+placement advice, efficient job matching processes, and greater career
+prospects. This paper explores the intersection of technology,
+human-centric design, and data-driven decision-making, with the goal of
+optimising student placement preparation, enhancing efficiency, and
+easing the transition from education to employment.
+
+%% ---------------------------------------------------------------
+\section{Literature Survey}
+
+The literature on placement management systems states that technology,
+through digital solutions, is automating traditional processes to make
+them more secure, accurate, and efficient for managing students' data and
+details~\cite{vandal,kale}. These systems bridge the gap between
+recruiters, students, and placement coordinators by offering features
+like auto-document verification, instant placement status updates, and a
+secure account setup~\cite{shanmugam,patilweb,patil}. Many solutions
+have been explored, but most are based on web and mobile applications
+which have customised features to suit institutional
+needs~\cite{patil,chandra}. These solutions achieve scalability and
+convenience across devices by utilising React Native or Flutter
+frameworks and prioritise cross-platform compatibility to ensure a
+seamless user experience~\cite{vandal,kale}.
+
+These systems typically integrate role-based modules for recruiters,
+administrators, and students that provide focused data access and
+administration~\cite{banu,vishwasrao}. Specific innovations such as
+Excel-to-PDF converters for data processing and customised tools for
+skill development have pushed the performance limits of these
+systems~\cite{shanmugam}. These platforms incorporate mentorship,
+real-time assessments, and expert support to equip students for
+forthcoming challenges in the profession~\cite{patil,banu}. On balance,
+shifting to web-based and cross-platform placement systems has
+dramatically enhanced data accuracy, reduced overhead, and increased
+institutional successes~\cite{patilweb,shanmugam}.
+
+Recent advancements in machine learning and data analytics are making
+placement management systems more functional through predictive
+analytics~\cite{sawai,chandra}. Systems can now analyse student profiles,
+academic records, and skill sets and suggest careers, further increasing
+the chances of successful placement~\cite{varaprasad}. However, these
+prediction-based systems concentrate on forecasting outcomes and do not
+automate the actual application process.
+
+K.~Priyanga \textit{et al.}~\cite{priyanga} proposed a smart and
+automated college placement system focused on basic placement automation
+and admin management, but without LLM-based resume parsing or automatic
+job application on behalf of students. K.~V.~Varaprasad \textit{et
+al.}~\cite{varaprasad} concentrated on predicting whether a student will
+be placed using ML models but did not automate the job application
+process. Bhuvaneswaran~B.\ \textit{et al.}~\cite{jobquench} proposed
+JobQuench, an intelligent placement platform with analytics, but without
+LLM-based resume parsing, auto-apply functionality, or skill-demand
+analysis.
+
+%% ---------------------------------------------------------------
+\section{Methodology}
+
+The methodology adopted for this project is a systematic approach
+directed at designing and implementing an AI-based placement management
+system suited to institutional needs. The paper illustrates the various
+stages and techniques applied from requirements gathering through system
+design, development, testing, and evaluation. User-centric design is
+prioritised, accounting for various stakeholders including students,
+admins, and placement coordinators, while keeping the system efficient,
+secure, and scalable.
+
+The project employs agile practices to deliver iterative improvements,
+utilising a React.js frontend with a Node.js + Express backend. Features
+such as LLM-driven resume parsing, automated job matching, role-based
+access control, and placement analytics were developed systematically to
+optimise the placement process and enhance user experience. Ensuring the
+project progresses smoothly allows continuous improvement to be
+incorporated so that it eventually leads to improved placement outcomes
+and bridges the gap between academia and industry.
+
+\subsection{Modules}
+
+\subsubsection{Authentication and Authorization Module}
+
+\textit{User Access Control and Roles:}
+The system supports two primary roles --- Student and Admin --- with
+different permissions set for each. This enables users to access only
+relevant features; for example, admins manage job postings while students
+view job listings and track their applications.
+
+\textit{Login, Registration, and Security:}
+This involves secure login and registration using encrypted credentials.
+Authentication in the backend is handled using JWT (JSON Web Tokens),
+providing secure session management. User credentials are transmitted
+over HTTPS, preventing interception.
+
+\textit{Role-Based Access Control (RBAC):}
+RBAC allows the system to grant precise control over all system
+functions. All roles are managed so that only authorised users can access
+certain features. For instance, admins can post and manage jobs while
+students can only view and apply for eligible positions.
+
+%% ---- Fig 1: Auth Flowchart ------------------------------------------
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.65cm and 1.40cm,
+                    every node/.style={font=\footnotesize}]
+
+  \node[T] (start) {Start};
+
+  \node[PW=white, below=0.55cm of start,
+        minimum width=2.6cm] (login) {User Login / Registration};
+
+  \node[D, below=0.70cm of login] (auth) {Authenticated?};
+
+  \node[P=red!12, left=1.50cm of auth,
+        minimum width=1.8cm] (deny) {Access\\Denied};
+
+  \node[D, right=1.60cm of auth] (role) {Role?};
+
+  \node[P=green!12, above right=0.40cm and 0.80cm of role,
+        minimum width=1.8cm] (admin) {Admin\\Dashboard};
+
+  \node[P=cyan!12,  below right=0.40cm and 0.80cm of role,
+        minimum width=1.8cm] (stu)   {Student\\Dashboard};
+
+  \node[T, below=2.50cm of auth] (end) {End};
+
+  \draw[arr] (start) -- (login);
+  \draw[arr] (login) -- (auth);
+  \draw[arr] (auth) -- node[above,font=\scriptsize]{No}  (deny);
+  \draw[arr] (auth) -- node[above,font=\scriptsize]{Yes} (role);
+  \draw[arr] (deny) |- (end);
+  \draw[arr] (role) -- node[above left,font=\scriptsize]{Admin}   (admin);
+  \draw[arr] (role) -- node[below left,font=\scriptsize]{Student} (stu);
+  \draw[arr] (admin) -| ($(end.north)+(0.50,0)$) -- (end.north);
+  \draw[arr] (stu)   -| ($(end.north)+(0.50,0)$);
+
+\end{tikzpicture}
+}
+\caption{Authentication and Authorization Module Flowchart}
+\label{fig:auth}
+\end{figure}
+%% ---------------------------------------------------------------------
+
+\subsubsection{Student Profile and Resume Management Module}
+
+The Student Profile and Resume Management module allows students to
+manage their profiles comprehensively. Students can fill in academic
+details, skills, work experience, and upload their resume to create a
+complete profile that admins can view during shortlisting. This module
+uses Prisma ORM with PostgreSQL to store and retrieve data in a secure
+and structured way. React.js handles form validation on the frontend.
+Profile updates trigger notifications to relevant users when their status
+changes.
+
+%% ---- Fig 2: Profile Module ------------------------------------------
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.70cm and 1.45cm,
+                    every node/.style={font=\footnotesize}]
+
+  \node[PW=blue!10, minimum width=2.6cm] (sys) {Profile Management Module};
+
+  \node[P=gray!18, above left=0.60cm and 1.55cm of sys,
+        minimum width=1.6cm] (admin) {Admin};
+  \node[P=gray!18, below left=0.60cm and 1.55cm of sys,
+        minimum width=1.6cm] (stu)   {Student};
+
+  \node[P=yellow!22, above right=0.60cm and 1.55cm of sys,
+        minimum width=1.75cm] (db)    {PostgreSQL\\(Prisma ORM)};
+  \node[P=orange!18, right=1.55cm of sys,
+        minimum width=1.75cm] (cloud) {Cloudinary\\File Store};
+  \node[P=green!15,  below right=0.60cm and 1.55cm of sys,
+        minimum width=1.75cm] (notif) {Notification\\System};
+
+  \node[PW=cyan!14, below=0.85cm of sys,
+        minimum width=2.6cm] (react) {React.js Frontend UI};
+
+  \draw[arr]  (admin) -- (sys);
+  \draw[arr]  (stu)   -- (sys);
+  \draw[arr]  (sys)   -- (db);
+  \draw[arr]  (sys)   -- (cloud);
+  \draw[garr] (sys)   -- (notif);
+  \draw[garr] (sys)   -- (react);
+
+\end{tikzpicture}
+}
+\caption{Student Profile and Resume Management Module}
+\label{fig:profile}
+\end{figure}
+%% ---------------------------------------------------------------------
+
+\subsubsection{LLM-Based Resume Parsing and Skill Extraction Module}
+
+This is the core AI module of the system. When a student uploads a
+resume, the system forwards the document to an integrated LLM API, which
+analyses the content and returns structured data including extracted
+skills, educational qualifications, certifications, and work experience.
+This eliminates manual data entry and ensures consistent, accurate skill
+profiling for all students.
+
+%% ---- Fig 3: LLM Pipeline --------------------------------------------
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.46cm,
+                    every node/.style={font=\footnotesize}]
+
+  \node[PI=gray!14]  (up)    {Resume\\Upload\\(PDF/DOCX)};
+  \node[PI=blue!14,   right=0.50cm of up]    (llm)   {LLM API\\Processing};
+  \node[PI=orange!18, right=0.50cm of llm]   (ext)   {Skill\\Extraction};
+  \node[PI=purple!14, right=0.50cm of ext]   (store) {Structured\\DB Store};
+  \node[PI=green!16,  right=0.50cm of store] (match) {Auto Job\\Match};
+
+  \draw[arr] (up)    -- (llm);
+  \draw[arr] (llm)   -- (ext);
+  \draw[arr] (ext)   -- (store);
+  \draw[arr] (store) -- (match);
+
+  \node[font=\scriptsize, text=black!60, below=0.20cm of ext, align=center]
+      {Skills, Edu,\\Exp, Certs};
+  \node[font=\scriptsize, text=black!60, below=0.20cm of match, align=center]
+      {Auto Apply};
+
+\end{tikzpicture}
+}
+\caption{LLM-Based Resume Parsing and Skill Extraction Pipeline}
+\label{fig:llm}
+\end{figure}
+%% ---------------------------------------------------------------------
+
+\subsubsection{Job, Placement Drive, and Event Management Module}
+
+This module makes job posting and event management straightforward.
+Admins can create job posts with role, job description, eligibility
+criteria, required skills, application deadline, and other details. Once
+posted, job openings appear in the student's dashboard based on
+eligibility and preferences. Admins can review, edit, or remove job
+posts before they are published to maintain quality. Node.js with Prisma
+ORM stores job post data securely. With React.js, students can filter
+and browse job posts, and the notification system alerts students when
+new openings match their profile.
+
+%% ---- Fig 4: Job Posting Module --------------------------------------
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.75cm and 1.30cm,
+                    every node/.style={font=\footnotesize}]
+
+  \node[P=gray!18, minimum width=1.6cm] (admin) {Admin};
+  \node[P=gray!18, below=1.70cm of admin,
+        minimum width=1.6cm] (stu) {Student};
+
+  \node[P=blue!12, right=1.30cm of admin,
+        minimum width=1.85cm] (create) {Create / Edit\\Job Post};
+  \node[P=cyan!12, right=1.30cm of stu,
+        minimum width=1.85cm] (view)   {View \&\\Filter Jobs};
+
+  \node[P=yellow!22, right=1.30cm of create,
+        minimum width=1.85cm] (db)    {PostgreSQL\\Job Store};
+  \node[P=green!14,  right=1.30cm of view,
+        minimum width=1.85cm] (notif) {Notification\\System};
+
+  \draw[arr]  (admin)  -- (create);
+  \draw[arr]  (create) -- (db);
+  \draw[arr]  (stu)    -- (view);
+  \draw[garr] (db)     -- (notif);
+  \draw[garr] (notif)  -- (view);
+  \draw[arr]  (db)     -- (create);
+
+\end{tikzpicture}
+}
+\caption{Job Posting and Management Module}
+\label{fig:jobpost}
+\end{figure}
+%% ---------------------------------------------------------------------
+
+\subsubsection{Eligibility Evaluation and Automated Shortlisting Module}
+
+In the Eligibility Evaluation and Automated Shortlisting module, the
+system compares the LLM-extracted student skill profiles against the
+requirements of each active job posting. A matching score is calculated
+using semantic similarity algorithms. If the student's profile satisfies
+the defined eligibility threshold, the system automatically submits the
+application on their behalf, generating a shortlist for administrator
+review. Status updates such as \textit{Auto-Applied},
+\textit{Shortlisted}, or \textit{Not Eligible} are generated, keeping
+students informed throughout the process. This module uses Node.js with
+Prisma ORM to handle real-time eligibility checks and application data
+securely.
+
+\subsubsection{Analytics, Reporting, and Guidance Module}
+
+The Analytics, Reporting, and Guidance module generates detailed reports
+on placements, job applications, student performance, and recruitment
+trends. Admins can access insights such as placement rates, in-demand
+skills, and department-wise statistics. The system processes and compiles
+data for these reports, which are then visualised using graphs, charts,
+or tables in the React.js frontend. This module also allows for data
+filtering and trend analysis, giving decision-makers actionable insights
+into the placement process. Admins can upload learning materials and
+skill development resources. Reports can be exported in Excel and PDF
+formats. Notifications can alert admins when new reports are available or
+when specific metrics reach thresholds that require attention.
+
+\subsubsection{Alumni Review Module}
+
+The Alumni Review module allows current students to connect with alumni
+who have completed the placement process and moved into the workforce.
+Alumni can share their career journeys, provide interview tips, and
+review companies for the benefit of future student batches. This module
+includes an alumni directory, search functionality, and review options
+that let students read insights from specific alumni or filter by
+industry, company, and role. Node.js with Prisma ORM manages alumni
+profile data and review content, while React.js provides an
+easy-to-navigate interface for students to access alumni insights.
+
+\subsubsection{External Platform Integration and Data Export Module}
+
+The system provides APIs for integration with external job platforms,
+enabling real-time job listing aggregation. Administrators can export
+complete student data and shortlists in PDF or Excel format for offline
+processing and record keeping. This module bridges the internal placement
+platform with the broader job ecosystem, increasing the range of
+opportunities available to students.
+
+%% ---------------------------------------------------------------
+\section{System Architecture}
+
+The architecture of the proposed system is organised into four major
+layers as illustrated in Fig.~\ref{fig:arch}.
+
+%% ---- Fig 5: Four-Layer Architecture ---------------------------------
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.46cm and 0.38cm,
+                    every node/.style={font=\footnotesize}]
+
+  %% ---- layer label column (fixed absolute y positions) ----
+  \node[L=cyan!20,  minimum width=1.40cm, minimum height=0.58cm]
+      (lFE) at (0, 3.72) {Frontend\\Layer};
+  \node[L=blue!14,  minimum width=1.40cm, minimum height=0.58cm]
+      (lAP) at (0, 2.46) {Application\\Layer};
+  \node[L=green!16, minimum width=1.40cm, minimum height=0.58cm]
+      (lAI) at (0, 1.23) {AI Processing\\Layer};
+  \node[L=yellow!22,minimum width=1.40cm, minimum height=0.58cm]
+      (lDB) at (0, 0.00) {Data\\Layer};
+
+  %% ---- Frontend row ----
+  \node[C=cyan!14,  right=0.48cm of lFE,
+        minimum width=1.52cm] (ui)    {React.js\\Web UI};
+  \node[C=cyan!14,  right=0.38cm of ui,
+        minimum width=1.68cm] (dash)  {Admin / Student\\Dashboard};
+  \node[C=cyan!14,  right=0.38cm of dash,
+        minimum width=1.52cm] (ndisp) {Notification\\Display};
+
+  %% ---- Application layer row ----
+  \node[C=blue!10,  right=0.48cm of lAP,
+        minimum width=1.52cm] (api)   {Node.js\\Express API};
+  \node[C=blue!10,  right=0.38cm of api,
+        minimum width=1.52cm] (jwt)   {JWT Auth\\RBAC};
+  \node[C=blue!10,  right=0.38cm of jwt,
+        minimum width=1.52cm] (rest)  {REST\\Endpoints};
+
+  %% ---- AI layer row ----
+  \node[C=green!12, right=0.48cm of lAI,
+        minimum width=1.52cm] (llm)   {LLM Resume\\Parser};
+  \node[C=green!12, right=0.38cm of llm,
+        minimum width=1.52cm] (ext)   {Skill\\Extractor};
+  \node[C=green!12, right=0.38cm of ext,
+        minimum width=1.52cm] (mch)   {Job\\Matcher};
+
+  %% ---- Data layer row ----
+  \node[C=yellow!18,right=0.48cm of lDB,
+        minimum width=1.52cm] (pg)    {PostgreSQL\\Database};
+  \node[C=yellow!18,right=0.38cm of pg,
+        minimum width=1.52cm] (orm)   {Prisma ORM};
+  \node[C=yellow!18,right=0.38cm of orm,
+        minimum width=1.52cm] (cld)   {Cloudinary\\Storage};
+
+  %% ---- Vertical flow arrows between layers ----
+  \draw[arr] ($(ui.south)!0.5!(dash.south)$)
+          -- ($(api.north)!0.5!(jwt.north)$);
+  \draw[arr] ($(api.south)!0.5!(jwt.south)$)
+          -- ($(llm.north)!0.5!(ext.north)$);
+  \draw[arr] ($(llm.south)!0.5!(ext.south)$)
+          -- ($(pg.north)!0.5!(orm.north)$);
+
+\end{tikzpicture}
+}
+\caption{Four-Layer System Architecture Diagram}
+\label{fig:arch}
+\end{figure}
+%% ---------------------------------------------------------------------
+
+\subsection{Frontend Layer}
+The frontend is developed using \textbf{React.js}, providing a responsive
+and intuitive user interface for students and administrators. Students
+can upload resumes, view job recommendations, track application statuses,
+and access learning resources from a unified dashboard.
+
+\subsection{Application Layer}
+The backend is implemented using \textbf{Node.js with the Express
+framework}, providing RESTful API endpoints for all platform operations.
+JWT-based authentication ensures secure, role-based access control for
+Admin and Student user roles.
+
+\subsection{AI Processing Layer}
+The AI processing layer integrates \textbf{LLM APIs} for resume parsing
+and skill extraction. When a student uploads a resume, the LLM model
+analyses the document and extracts structured information including
+technical skills, soft skills, educational qualifications, certifications,
+and experience.
+
+\subsection{Data Layer}
+The data layer uses \textbf{PostgreSQL} as the primary relational
+database, managed through \textbf{Prisma ORM} for efficient and type-safe
+data operations. \textbf{Cloudinary} handles cloud-based storage of
+resume files and profile images.
+
+%% ---------------------------------------------------------------
+\section{Results \& Discussion}
+
+The proposed AI-Based Placement Management System effectively automates
+core placement operations using React.js for the frontend, Node.js with
+Express for the backend, and PostgreSQL with Prisma ORM for data
+management. Advanced AI functionality such as LLM-based resume parsing,
+automated skill--job matching, and intelligent shortlisting is integrated
+to eliminate manual processes and improve recruitment efficiency. With
+modules for job postings, automated application tracking, alumni reviews,
+and skill development guidance, the system simplifies campus recruitment
+by reducing paperwork and increasing user satisfaction. Early outcomes
+show increased efficiency, scalability, and user engagement, making the
+platform a one-stop solution for filling the gap between academia and
+industry.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Login Page}
+\label{fig:login}
+\end{figure}
+
+This screen serves as the login interface for users of the system. It
+allows users to authenticate using their email and password. The role
+detection mechanism ensures that different user types (Admin and Student)
+can access appropriate features based on their roles. The registration
+link facilitates new user sign-ups, ensuring accessibility for all
+stakeholders.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Jobs Page}
+\label{fig:jobs}
+\end{figure}
+
+The Jobs Page provides students with a comprehensive view of available
+job opportunities. It includes advanced filtering options such as CGPA
+requirements, department-specific jobs, required skills, and interview
+dates. Each job listing is accompanied by details like company name,
+required qualifications, and application deadlines. This page also shows
+application status for already-applied positions, keeping students
+informed at a glance.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Job Details Page}
+\label{fig:jobdetails}
+\end{figure}
+
+The Job Details Page offers an in-depth overview of a specific job
+posting. It includes information such as the job role, responsibilities,
+eligibility criteria, required skills, and the application process.
+Students can view related alumni reviews from previous applicants. This
+detailed view helps students make informed decisions about applying for
+jobs and understand what to expect from the interview process.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{LLM-based Skill Extraction from Uploaded Resume}
+\label{fig:resumeparse}
+\end{figure}
+
+The Resume Parsing page displays the structured output generated by the
+LLM API after processing a student's uploaded resume. It shows the
+extracted technical skills, soft skills, educational qualifications,
+work experience, and certifications in a structured format. Students can
+review the extracted data and confirm its accuracy. This information is
+directly used for automated job matching and shortlisting, eliminating
+the need for manual profile entry.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Admin Placement Analytics Dashboard with Export Support}
+\label{fig:dashboard}
+\end{figure}
+
+The Admin Analytics Dashboard provides administrators with detailed
+insights into placement activities. It displays placement rates,
+department-wise statistics, skill demand trends, and company engagement
+levels through graphs, charts, and tables. Placement officers can filter
+data and analyse recruitment trends to make data-driven decisions. The
+dashboard also supports exporting reports in Excel and PDF formats,
+making institutional record management efficient. Notifications alert
+admins when placement metrics reach thresholds that require attention.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Student Profile Page with Resume Upload}
+\label{fig:profilescreen}
+\end{figure}
+
+The Student Profile Page allows students to manage their personal and
+professional details. It includes fields for academic qualifications,
+CGPA, department, skills, work experience, and resume uploads. Students
+can also upload a profile image stored securely via Cloudinary. This
+page ensures that students present a comprehensive profile to the
+automated matching engine, increasing their chances of being shortlisted
+for relevant job opportunities.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Alumni Connect and Review Page}
+\label{fig:alumni}
+\end{figure}
+
+The Alumni Connect Page enables students to interact with alumni who have
+successfully navigated the placement process. Each alumni profile
+includes details such as their current job role, company, experience,
+salary range, and interview tips. Students can filter alumni by industry,
+company, or role and read their reviews about interview rounds and company
+culture. This feature helps students gauge the reputation of companies
+and prepare effectively for potential challenges during the recruitment
+process.
+
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{3.5cm}\hspace{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+\caption{Notifications Page -- Real-time Placement Alerts}
+\label{fig:notif}
+\end{figure}
+
+The Notifications Page keeps users informed about important updates
+related to the placement process. It includes alerts about
+auto-application status, new job postings, upcoming interviews, and
+shortlisting results. Real-time notifications ensure that students and
+administrators stay engaged and up-to-date throughout the recruitment
+journey, reducing the risk of missed opportunities.
+
+%% ---------------------------------------------------------------
+\section{Comparison with Existing Systems}
+
+Table~\ref{tab:comparison} summarises the key differentiators between
+the proposed system and existing placement platforms.
+
+\begin{table}[H]
+\caption{Comparison of Placement Management Systems}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|p{2.3cm}|c|c|c|}
+\hline
+\textbf{Feature} &
+\textbf{JobQuench} &
+\textbf{Varaprasad} &
+\textbf{Proposed}\\
+\hline
+LLM Resume Parsing     & $\times$     & $\times$     & $\checkmark$\\
+Auto Job Application   & $\times$     & $\times$     & $\checkmark$\\
+Skill Extraction (NLP) & $\times$     & $\times$     & $\checkmark$\\
+Placement Analytics    & Partial      & $\times$     & $\checkmark$\\
+Alumni Reviews         & $\checkmark$ & $\times$     & $\checkmark$\\
+Excel / PDF Export     & $\times$     & $\times$     & $\checkmark$\\
+Placement Prediction   & $\times$     & $\checkmark$ & $\times$\\
+Auto Shortlisting      & $\times$     & $\times$     & $\checkmark$\\
+\hline
+\end{tabular}%
+}
+\end{center}
+\end{table}
+
+%% ---------------------------------------------------------------
+\section{Conclusion}
+
+The AI-Based Intelligent Placement Management System efficiently solves
+the problems of campus hiring by bringing in automation, AI-driven resume
+analysis, and centralised management. Utilising React.js for the
+frontend, Node.js with Express for backend processing, and PostgreSQL
+with Prisma ORM for data management, the system increases the efficiency
+of placement operations. It automates the recruitment process by offering
+tools such as LLM-based resume parsing, intelligent skill--job matching,
+automated job application, and placement analytics, along with
+value-added services such as alumni reviews and career guidance
+resources.
+
+The initial results of implementation show enhanced user satisfaction
+and operational efficiency, saving manual effort and filling the gap
+between industry and academia. The system enormously streamlines campus
+placements, improving the recruitment process for students and
+administrators by making it easier, more accurate, and more effective.
+
+Future enhancements planned for the system include integration with
+external job platforms such as LinkedIn and Naukri for real-time job
+aggregation, extension of the platform to support multiple colleges,
+deep learning-based interview performance analysis, blockchain-based
+academic credential verification, and AI-powered personalised career
+path recommendation based on individual student profiles.
+
+%% ---------------------------------------------------------------
+\begin{thebibliography}{00}
+\sloppy
+
+\bibitem{priyanga}
+K.~Priyanga, ``Smart and Automated College Placement System,''
+\textit{International Journal of Engineering Research \& Technology
+(IJERT)}, 2024.
+
+\bibitem{varaprasad}
+K.~V.~Varaprasad, ``Data-Driven Prediction of Campus Placement Success,''
+\textit{Proceedings of IEEE International Conference}, 2025.
+
+\bibitem{jobquench}
+Bhuvaneswaran~B., Reshma~R., and Soniya~V., ``JobQuench: An Intelligent
+and Automated Placement Management System for Enhanced Campus
+Recruitment,'' in \textit{Proc. Third Int. Conf. on Augmented
+Intelligence and Sustainable Systems (ICAISS-2025)}, IEEE, 2025,
+pp.~1427--1435.
+
+\bibitem{vandal}
+K.~Vandal, M.~Kumbar, P.~Ullegaddi, S.~Angadi, and P.~K.~Deshpande,
+``Placement Management Android Application,'' \textit{Int. J. of
+Research in Engineering, Science and Management}, vol.~7, no.~5,
+pp.~101--106, 2024.
+
+\bibitem{kale}
+A.~Kale, S.~Joshi, T.~Rajyaguru, I.~Borgaonkar, C.~Jadhav, and
+P.~Sakunde, ``Enhancing Student Placement with Cross-Platform
+Application,'' \textit{(unpublished manuscript)}.
+
+\bibitem{shanmugam}
+P.~Shanmugam, J.~Lenka, and M.~Y.~Suhail, ``Enhancing Student Placement
+Preparation Through Web Application,'' \textit{Available at SSRN
+4834698}, 2024.
+
+\bibitem{patilweb}
+M.~R.~Patila, S.~P.~Salavia, S.~S.~Bhisea, and A.~A.~Duma,
+``A Development of Web Based Placement Management System,''
+\textit{(unpublished manuscript)}.
+
+\bibitem{patil}
+M.~S.~Patil, P.~R.~Kapse, A.~Y.~Mahure, O.~R.~Rathod, A.~Khan, and
+V.~R.~Thakare, ``Implementation of Online College Placement System,''
+\textit{Int. J. of Aquatic Science}, vol.~14, no.~1, pp.~242--248, 2023.
+
+\bibitem{chandra}
+S.~K.~Chandra \textit{et al.}, ``Promotion of Graduate Placement Through
+Academics by Improving Performance Using Artificial Neural Networks,''
+in \textit{Algorithms in Advanced Artificial Intelligence}, CRC Press,
+2024, pp.~112--117.
+
+\bibitem{sharma}
+N.~K.~Sharma, A.~K.~Singh, S.~Salvi, and S.~S.~More, ``College Kart and
+k-NN Algorithm Based Placement Prediction,'' in \textit{Proc. 2nd Int.
+Conf. on Electronics and Sustainable Communication Systems (ICESC)},
+IEEE, 2021, pp.~1271--1276.
+
+\bibitem{banu}
+A.~Banu and D.~M.~B.~SK, ``A Concise Study on Placement Management
+System,'' \textit{Int. J. of Computer Technique}, vol.~9, no.~2,
+pp.~187--192, 2022.
+
+\bibitem{vishwasrao}
+S.~Vishwasrao, S.~Birari, T.~Gudelli, H.~Sharma, and S.~Chavan,
+``A Review on Training and Placement Management Systems,'' 2022.
+
+\bibitem{sawai}
+P.~P.~Sawai \textit{et al.}, ``Alumni Connect Hub: A Comprehensive
+Alumni Management System,'' \textit{Journal Impact Factor}, vol.~3,
+no.~1, 2024.
+
+\end{thebibliography}
+
+\end{document}
